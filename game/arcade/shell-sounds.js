@@ -1,0 +1,33 @@
+let audio;
+let muted=false;
+export function wakeSound(){
+  if(!window.AudioContext) return;
+  audio ??= new AudioContext();
+  if(audio.state==='suspended') audio.resume().catch(()=>{});
+}
+export function mute(){
+  muted=!muted;
+  return muted;
+}
+const effects={
+  pluck:[520,1700,.15,'sine'], wire:[1900,280,.24,'sawtooth'],
+  trap:[440,95,.18,'square'], rattle:[170,700,.17,'triangle'],
+  hit:[160,32,.34,'sawtooth'], chomp:[110,24,.21,'triangle'],
+  phase:[200,950,.38,'sine'], start:[270,770,.18,'triangle']
+};
+export function play(name) {
+  if(!audio || muted) return;
+  const [a,b,d,type]=effects[name];
+  const t=audio.currentTime;
+  const voice=audio.createOscillator();
+  const gain=audio.createGain();
+  voice.type=type;
+  voice.frequency.setValueAtTime(a,t);
+  voice.frequency.exponentialRampToValueAtTime(b,t+d);
+  gain.gain.setValueAtTime(.001,t);
+  gain.gain.linearRampToValueAtTime(name==='chomp'?.33:.08,t+.008);
+  gain.gain.exponentialRampToValueAtTime(.001,t+d);
+  voice.connect(gain).connect(audio.destination);
+  voice.start();
+  voice.stop(t+d);
+}
