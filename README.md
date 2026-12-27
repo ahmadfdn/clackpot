@@ -1,6 +1,12 @@
 # CLACKPOT
 
+[![Neon Arcade Sprint](https://make.fun/badge/u-kaji-titi-neon-arcade-sprint-best-60-second-arcade-ff334e31.svg)](https://make.fun/bounty/u-kaji-titi-neon-arcade-sprint-best-60-second-arcade-ff334e31)
+[![Rank](https://make.fun/badge/u-kaji-titi-neon-arcade-sprint-best-60-second-arcade-ff334e31/ahmadfdn/clackpot/rank.svg)](https://make.fun/bounty/u-kaji-titi-neon-arcade-sprint-best-60-second-arcade-ff334e31)
+[![Reward](https://make.fun/badge/u-kaji-titi-neon-arcade-sprint-best-60-second-arcade-ff334e31/ahmadfdn/clackpot/reward.svg)](https://make.fun/bounty/u-kaji-titi-neon-arcade-sprint-best-60-second-arcade-ff334e31)
+
 Steal a tooth. Make a safe spot.
+
+![A turquoise crab pulls a gold tooth from the jaws of The Guzzler.](screenshots/01_cover.jpg)
 
 Run `node serve.ts` with Node 22.18+ and visit http://127.0.0.1:8047 in a desktop browser.
 The game runs entirely offline from the local server.
