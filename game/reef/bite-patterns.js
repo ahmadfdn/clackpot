@@ -1,13 +1,13 @@
 export const jaws = [
-  {name:'First Bite', row:'FG.GFGFGF', period:3.5, tint:'#00709e'},
-  {name:'Sugar Rush', row:'GCFGG.FCG', period:2.96, tint:'#92256b'},
-  {name:'Live Wire', row:'FGAG.FCGG', period:2.75, tint:'#442ac4'},
-  {name:'Hitchhikers', row:'GCF.AGFGG', period:2.6, tint:'#008175'},
-  {name:'Gold Fever', row:'GFGCA.FGG', period:2.28, tint:'#af320e'}
+  {name:'The Guzzler', row:'FG.GFGFGF', period:3.5, tint:'#00709e'},
+  {name:'Candy Crusher', row:'GCCGG.CCG', period:2.96, tint:'#be297f'},
+  {name:'Shockjaw', row:'F.AG.GCGG', period:2.75, tint:'#215ad8'},
+  {name:'Parasite Queen', row:'GCF.GGFGG', period:2.6, tint:'#008175'},
+  {name:'King Karat', row:'GFK.KFKFG', period:2.28, tint:'#c93b0b'}
 ];
 export const center = i => 152 + 122*i;
 export const socket = x => Math.max(0, Math.min(8,Math.round((x-152)/122)));
-export const gold = type => type==='G' || type==='A';
+export const gold = type => type==='G' || type==='A' || type==='K';
 export const stage = s => jaws[s.level];
 
 export function newJaw(s) {
@@ -18,6 +18,11 @@ export function newJaw(s) {
   s.charge = 0;
   s.sweep = null;
   s.bug = null;
+  s.brood = [];
+  s.hatch = 0;
+  s.fractures = [];
+  s.rush = 0;
+  s.fresh = Array(9).fill(-10);
   s.bite = 0;
   s.close = 0;
   s.period = stage(s).period;
@@ -31,7 +36,8 @@ export function dive(mirror=false) {
   const s = {
     x:640, velocity:0, time:0, level:0, lives:3, invincible:0, mirror,
     score:0, loot:0, streak:0, longest:0, comboTime:0, bugs:0, dodges:0,
-    sounds:[], sparks:[], notices:[], shake:0, frozen:0, cause:'', over:false
+    sounds:[], sparks:[], notices:[], shake:0, frozen:0, cause:'', over:false,
+    pins:[], crown:'locked', dropAt:0, crystals:0, severed:false
   };
   newJaw(s);
   return s;

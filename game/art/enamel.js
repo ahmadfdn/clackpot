@@ -38,7 +38,7 @@ function polish(c,gold,crack) {
 }
 const tiles=new Map();
 export function tooth(c,type,x,y,scale=1,angle=0){
-  const id=type==='A'?'G':type;
+  const id=type==='A'||type==='K'?'G':type;
   const gold=id==='G';
   const size=scale>1.4?3:1;
   const key=id+size;

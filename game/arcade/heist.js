@@ -8,7 +8,8 @@ const canvas=document.querySelector('canvas');
 const ctx=canvas.getContext('2d',{alpha:false});
 const game={mode:'title',s:dive(),best:0,muted:false,clock:0,rounds:0};
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-try {game.best=Number(localStorage.getItem('clackpot-record'))||0;} catch {}
+const record='clackpot-king-record';
+try {game.best=Number(localStorage.getItem(record))||0;} catch {}
 let previous=performance.now(), bank=0;
 const direction=connect(canvas,game,()=>{
   game.s=dive(Boolean(game.rounds++%2));
@@ -23,7 +24,7 @@ function run(now) {
   if(game.mode==='play'){
     bank+=elapsed;
     while(bank>=tick && !game.s.over){
-      advance(game.s,direction());
+      advance(game.s,game.s.frozen>0?0:direction());
       bank-=tick;
     }
     for(const sound of game.s.sounds) play(sound);
@@ -31,7 +32,7 @@ function run(now) {
     if(game.s.over){
       game.mode='end';
       game.best=Math.max(game.best,game.s.score);
-      try {localStorage.setItem('clackpot-record',game.best);} catch {}
+      try {localStorage.setItem(record,game.best);} catch {}
     }
   }
   render(ctx,game,motion.matches);

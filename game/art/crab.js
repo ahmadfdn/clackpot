@@ -46,6 +46,11 @@ export function crab(c,x,y,k,t,pose='grin',velocity=0) {
         oval(c,side*61,10,15,8,'#ff6d59',null,0,-side*.18);
         eye(c,side,t,pose==='hurt');
       }
+      if(pose==='heist'){
+        paint(c,'M52 -87 Q84 -73 76 -32 Q69 -14 66 -13',null,'#ffdc70',5);
+        paint(c,'M93 -17 Q102 23 63 43',null,'#fff599',5);
+        gleam(c,57,-69,10,'#fff3a1');
+      }
       arms(c,t,pose);
     },velocity*.00011);
   });

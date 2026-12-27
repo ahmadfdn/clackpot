@@ -1,21 +1,29 @@
 # CLACKPOT
 
-Steal the gold. Survive the bite.
+Steal a tooth. Make a safe spot.
 
 Run `node serve.ts` with Node 22.18+ and visit http://127.0.0.1:8047 in a desktop browser.
 The game runs entirely offline from the local server.
 
 Press Enter to start. Tap the left and right arrows to sidestep, or hold to run.
 Stop under a gold tooth to pull it out. Hide in the empty socket when the jaws snap.
-Three hits end the heist. Survive five jaws in 60 seconds to escape.
+You start with three hearts. Survive five jaws in 60 seconds to escape.
 
 - Chase quick steals for up to ×5. Greed shortens the bite countdown.
 - Each new jaw replaces the teeth. Clear all its gold for a bonus and chase
   the pearl to repair a heart or earn 750 points at full health.
-- Cracked teeth break on the first bite. Watch for the tongue on alternating bites.
-- Steal the wired center crown to switch off charged sockets.
-- Lure a parasite under a fang, then run for a gap before the jaws meet.
+- Pull gold beside Candy Crusher's crystals to shatter a whole row of adjacent crystals.
+- Steal Shockjaw's wired tooth to switch off charged sockets.
+- Lure the Queen's parasites under fangs. Survivors breed on the next bite.
+- Pull King Karat's three ruby teeth early. Stop in the center to catch his falling
+  crown for 3,000 points or step aside. Crossing the center at impact costs a heart.
 - Press P or Escape to pause, M to toggle sound and R to restart.
+
+## Grades
+
+Escape with the crown to earn S. Take 18 or more gold, reach ×5 and finish crowned
+with all three hearts to earn S+. Escape with 12 or more gold for A without a crown.
+Otherwise, escape or take at least eight gold for B. Shorter failed heists earn C.
 
 The screenshots follow a single first run. In `shots.json`, each input pair
 gives the 100 ms interval at which direction changes and the new direction

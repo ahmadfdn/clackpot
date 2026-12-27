@@ -4,7 +4,8 @@ import { markAmbush, dangerAt, crushParasite } from './parasite-trap.js';
 
 export function biteCountdown(s,dt) {
   const before = s.until;
-  s.until -= dt;
+  s.until -= dt+s.rush;
+  s.rush=0;
   if(before>1.24 && s.until<=1.24) markAmbush(s);
   if(before>.85 && s.until<=.85) s.sounds.push('rattle');
   const u = s.until;
@@ -38,7 +39,7 @@ export function biteCountdown(s,dt) {
   }
   if(u<=-.44) {
     s.row.forEach((t,i)=>{
-      if(t==='C'){
+      if(t==='C' && s.level!==1){
         s.row[i]='.';
         burst(s,center(i),340,'#d5ffff',14);
       }
@@ -46,5 +47,6 @@ export function biteCountdown(s,dt) {
     s.period = stage(s).period - .07*s.streak - (s.bite%2)*.16;
     s.until += s.period;
     s.bug = s.sweep = null;
+    s.brood=[];
   }
 }

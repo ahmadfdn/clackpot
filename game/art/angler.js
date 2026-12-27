@@ -23,7 +23,14 @@ export function glare(c,x,y,k,side,look,angry) {
     gleam(c,-76,14,8);
   },0,k);
 }
-export function gums(c,y,tint,lower=false) {
+const tissue=[
+  ['#541349','#ed2a74','#ff5c84','#b92061','#540834'],
+  ['#75157e','#ff86bd','#ffdded','#f441aa','#7c2061'],
+  ['#16065b','#3439c4','#0cdaf9','#2356c4','#1b097b'],
+  ['#063d41','#428841','#c1ed4c','#209875','#06492e'],
+  ['#6c0c23','#e8511e','#ffbf37','#cf4025','#650d20']
+];
+export function gums(c,y,tint,lower=false,level=0) {
   region(c,0,y,1,()=>{
     const random=seed(248);
     paint(c,'M-10 -251 H1290 V32 Q1193 81 1043 30 Q840 -5 640 24 Q432 -13 225 38 Q86 77 -10 42Z',
@@ -41,17 +48,18 @@ export function gums(c,y,tint,lower=false) {
     ridge.lineTo(1290,-56);
     ridge.quadraticCurveTo(640,-5,-10,-56);
     ridge.closePath();
-    paint(c,ridge,vertical(c,-42,121,'#541349','#ed2a74','#ff5c84','#b92061','#540834'),ink,8);
+    const colors=tissue[level];
+    paint(c,ridge,vertical(c,-42,121,...colors),ink,8);
     for(let i=-1;i<10;i++){
       const x=152+i*122;
       region(c,x,0,1,()=>{
-        paint(c,'M-57 26 Q-6 2 57 28 Q9 -4 -57 26Z','#ff89a4',null);
-        paint(c,'M-52 33 Q0 20 50 35',null,'#8c1248',6);
-        oval(c,-21,2,22,5,'#ffbdda',null,0,-.13);
-        oval(c,12,0,5,4,'#ffbdda');
+        paint(c,'M-57 26 Q-6 2 57 28 Q9 -4 -57 26Z','#ffffff62',null);
+        paint(c,'M-52 33 Q0 20 50 35',null,colors[4],6);
+        oval(c,-21,2,22,5,'#ffffff94',null,0,-.13);
+        oval(c,12,0,5,4,'#ffffffad');
         for(let j=0;j<8;j++)oval(c,random()*100-50,random()*38-15,2,'#ffefee23');
       });
     }
-    paint(c,'M-5 -50 Q640 -1 1285 -50',null,'#fa4679',6);
+    paint(c,'M-5 -50 Q640 -1 1285 -50',null,colors[2],6);
   },0,lower?-1:1);
 }

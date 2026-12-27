@@ -1,4 +1,5 @@
 import { center, gold, socket } from './bite-patterns.js';
+import { releaseRoyalPin } from './king-karat.js';
 
 export function pullGoldAndCutWire(s, dt) {
   const i = socket(s.x);
@@ -10,8 +11,22 @@ export function pullGoldAndCutWire(s, dt) {
   s.charge += dt / (i===s.brace ? .49 : .36);
   if (s.charge<1) return;
   const wire = s.brace===i;
+  const pin = s.row[i]==='K';
+  if(pin){
+    s.lastPin=s.time;
+    releaseRoyalPin(s,i);
+  }
   s.row[i] = '.';
-  if (wire) s.brace = -1;
+  s.fresh[i]=s.time;
+  if (wire) {
+    s.brace = -1;
+    s.severed=true;
+  }
+  if(s.level===1){
+    for(const side of [-1,1]){
+      if(s.row[i+side]==='C')s.fractures.push({i:i+side,side,at:s.time+.095});
+    }
+  }
   s.charge = 0;
   s.loot++;
   s.streak = Math.min(5,s.streak+1);
@@ -19,7 +34,7 @@ export function pullGoldAndCutWire(s, dt) {
   s.comboTime = 3.4;
   const clear = !s.row.some(gold);
   if(clear) s.pearl = {x:x<640?1128:152,dir:x<640?-1:1};
-  const value = (wire?300:150)*s.streak + (clear?1200:0);
+  const value = (wire?300:pin?250:150)*s.streak + (clear?1200:0);
   s.score += value;
   s.tip = clear?'CLEAN SWEEP':wire?'WIRE CUT':'';
   s.tipUntil=s.time+.78;
@@ -28,7 +43,25 @@ export function pullGoldAndCutWire(s, dt) {
   note(s,x,'+'+value,'#ffdf48');
   s.sounds.push(wire?'wire':'pluck');
   s.shake = 4;
-  if (s.until>1.1) s.until = Math.max(1.1,s.until-.09*s.streak);
+  if (s.until>1.1) s.rush=Math.min(s.until-1.1,.09*s.streak);
+}
+
+export function crackSugar(s) {
+  if(!s.fractures.length)return;
+  const pending=[];
+  for(const f of s.fractures) {
+    if(f.at>s.time){pending.push(f);continue;}
+    if(s.row[f.i]!=='C')continue;
+    s.row[f.i]='.';
+    s.fresh[f.i]=s.time;
+    s.crystals++;
+    s.score+=125;
+    s.sounds.push('crystal');
+    burst(s,center(f.i),320,'#ff9eed',18);
+    note(s,center(f.i),'+125','#ffb6f8');
+    pending.push({i:f.i+f.side,side:f.side,at:s.time+.12});
+  }
+  s.fractures=pending;
 }
 
 // Clearing every crown releases a rolling pearl. Chasing it across exposed

@@ -15,7 +15,9 @@ export function lootFlight(c,s){
     c.restore();
   }
   for(const p of s.notices){
-    label(c,p.text,p.x,405-p.age*106,34,p.color,'center',8);
+    if(p.text==='+100')continue;
+    const x=Math.max(174,Math.min(1106,p.x));
+    label(c,p.text,x,405-p.age*106,34,p.color,'center',8);
   }
 }
 export function braces(c,s,y,t){
@@ -32,8 +34,20 @@ export function braces(c,s,y,t){
     glow(c,end,y,33,'#76fffaeb');
     gleam(c,end,y,14);
     if(s.row[s.brace+d]==='.'){
-      line(c,end,y,end,532,'#5dfaff',5);
-      for(let i=0;i<5;i++)gleam(c,end,y+((i*45+t*60)%210),14);
+      const arc=new Path2D();
+      arc.moveTo(end,y);
+      for(let i=1;i<=8;i++){
+        const x=end+Math.sin(t*13+i*3)*22;
+        const v=y+(537-y)*i/8;
+        arc.lineTo(x,v);
+        if(i%3===1){
+          line(c,x,v,x+d*23,v+18,'#49edff',4);
+          gleam(c,x,v,14);
+        }
+      }
+      paint(c,arc,null,'#263cd4',15);
+      paint(c,arc,null,'#16eeff',9);
+      paint(c,arc,null,'#eeffff',4);
     }
   }
 }

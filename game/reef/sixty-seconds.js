@@ -1,4 +1,5 @@
-import { pullGoldAndCutWire, chasePearl } from './crown-theft.js';
+import { catchOrDodge } from './king-karat.js';
+import { pullGoldAndCutWire, chasePearl, crackSugar } from './crown-theft.js';
 import { biteCountdown } from './snap-and-shelter.js';
 import { center, socket, newJaw } from './bite-patterns.js';
 
@@ -8,6 +9,7 @@ export function advance(s,direction) {
   s.time = Math.min(60,s.time+tick);
   if(s.time>60-1e-8) {
     s.time=60;
+    if(s.crown==='loose')s.crown='missed';
     s.over = true;
     s.cause='Escaped';
     s.score+=s.lives*500;
@@ -30,7 +32,11 @@ export function advance(s,direction) {
   }
   s.sparks = s.sparks.filter(p=>p.age<p.duration);
   s.notices = s.notices.filter(p=>(p.age+=tick)<.8);
-  if(s.frozen>0) { s.frozen-=tick; return; }
+  if(s.frozen>0) {
+    s.frozen-=tick;
+    catchOrDodge(s);
+    return;
+  }
   s.velocity = direction*640;
   if(!direction) {
     const delta = center(socket(s.x))-s.x;
@@ -39,5 +45,7 @@ export function advance(s,direction) {
   s.x = Math.min(center(8),Math.max(center(0),s.x+tick*s.velocity));
   pullGoldAndCutWire(s,tick);
   chasePearl(s,tick);
+  crackSugar(s);
   biteCountdown(s,tick);
+  if(!s.over)catchOrDodge(s);
 }

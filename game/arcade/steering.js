@@ -15,7 +15,11 @@ export function connect(canvas,game,begin) {
   }
   function confirm(){
     if(game.mode==='pause') game.mode='play';
-    else if(game.mode!=='play') begin();
+    else if(game.mode!=='play') {
+      down.clear();
+      minimum=0;
+      begin();
+    }
   }
   window.addEventListener('keydown',e=>{
     if(!['ArrowLeft','ArrowRight','Enter','Space','KeyP','KeyM','Escape','KeyR'].includes(e.code))return;
@@ -24,7 +28,11 @@ export function connect(canvas,game,begin) {
     wakeSound();
     if(e.code==='KeyM') game.muted=mute();
     else if(e.code==='KeyP'||e.code==='Escape') game.mode==='pause'?confirm():pause();
-    else if(e.code==='KeyR' && game.mode!=='title') begin();
+    else if(e.code==='KeyR' && game.mode!=='title') {
+      down.clear();
+      minimum=0;
+      begin();
+    }
     else if(e.code==='Space'||e.code==='Enter') confirm();
     else if(game.mode==='play') steer(e.code);
   });
