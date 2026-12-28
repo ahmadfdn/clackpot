@@ -1,4 +1,4 @@
-import { ink, ramp, paint, radial, vertical, region, glow, oval, gleam, seed, layer } from './ink.js';
+import { ink, ramp, paint, radial, vertical, region, glow, oval, gleam, seed, layer, lit } from './ink.js';
 
 const ivory='M-54 13 Q-57 -17 -27 -21 Q5 -27 40 -16 Q57 -10 54 20 Q48 92 16 147 Q1 173 -16 147 Q-48 95 -54 13Z';
 const crown='M-53 13 Q-57 -15 -29 -15 L32 -15 Q57 -15 53 20 L44 103 Q41 131 19 124 Q0 115 -19 124 Q-43 132 -45 102Z';
@@ -48,7 +48,10 @@ export function tooth(c,type,x,y,scale=1,angle=0){
     polish(b,gold,id==='C');
   }));
   region(c,x,y,scale,()=>{
-    if(gold)glow(c,0,62,103,'#ff960066');
+    if(gold){
+      glow(c,0,62,121,'#ff9700c9');
+      lit(c,'#ffac00',15,()=>paint(c,crown,null,'#ffce21',10));
+    }
     c.drawImage(tiles.get(key),-66,-32,132,202);
     if(gold)gleam(c,39,22,15);
   },angle);

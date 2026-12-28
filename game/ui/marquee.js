@@ -1,4 +1,4 @@
-import { paint, vertical, gleam, region, ink } from '../art/ink.js';
+import { paint, vertical, gleam, region, ink, lit } from '../art/ink.js';
 const letters={
   C:'M92 9 L85 38 Q33 17 34 57 Q35 92 92 71 L92 101 Q1 136 1 57 Q1 -17 92 9Z',
   L:'M5 4 L40 4 L40 77 L89 77 L87 108 L5 108Z',
@@ -14,12 +14,16 @@ function word(c,txt,gold){
   for(let i=0;i<txt.length;i++) {
     full.addPath(new Path2D(letters[txt[i]]),new DOMMatrix().translate(i*102,0));
   }
-  region(c,0,14,1,()=>paint(c,full,'#070522','#090622',24));
-  paint(c,full,ink,ink,22);
+  const tube=gold?'#ffb000':'#00eaff';
+  region(c,0,9,1,()=>{
+    lit(c,tube,38,()=>paint(c,full,ink,tube,25));
+    lit(c,tube,13,()=>paint(c,full,null,gold?'#fff47c':'#8effff',23));
+  });
+  paint(c,full,ink,ink,18);
   region(c,0,9,1,()=>paint(c,full,'#812366',gold?'#ef460d':'#058cad',12));
   paint(c,full,ink,ink,10);
-  const shades=gold?['#fff9b0','#ffdf22','#ffbe09','#ff9413','#ffdb3a']:
-    ['white','white','#e1fdff','#75ebff','#baf9ff'];
+  const shades=gold?['#fffdd3','#ffeb28','#ffcc09','#ff9810','#ffe759']:
+    ['white','#dbffff','#78fffc','#19deff','#bdffff'];
   paint(c,full,vertical(c,0,112,...shades),gold?'#fff891':'#ffffff',2.6);
   c.save();
   c.clip(full);

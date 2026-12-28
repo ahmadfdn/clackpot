@@ -1,5 +1,5 @@
 import { glare } from './angler.js';
-import { ink, region, paint, line, oval, glow, radial, vertical, gleam } from './ink.js';
+import { ink, region, paint, line, oval, glow, radial, vertical, gleam, lit } from './ink.js';
 import { ruby } from './regalia.js';
 
 // Each species changes silhouette, its pupils and the warning it gives
@@ -55,12 +55,34 @@ function queen(c,look,t,hot){
   oval(c,look-8,-23,11,14,'white');
   paint(c,'M-124 -59 Q-38 -35 103 18 L125 -20 L123 38 Q-38 4 -124 -59Z','#56265d',ink,6);
 }
-function king(c,look,t,hot,stolen) {
+function popEye(c,look,t){
+  glow(c,0,0,148,'#ff1968c0');
+  oval(c,-5,6,102,79,'#530936',ink,10);
+  oval(c,0,2,93,74,radial(c,2,-18,105,'white','#fffeed','#ffabce'),ink,7);
+  const x=16+look*.32+Math.sin(t*23)*3;
+  oval(c,x,17,31,39,vertical(c,-27,84,'#ff2262','#ff9335','#ffe20a'),ink,6);
+  oval(c,x,19,12,22,'#070427');
+  oval(c,x-6,7,6,8,'white');
+  for(const sign of [-1,1])region(c,sign*84,-3,-sign,()=>{
+    paint(c,'M0 5 L14 5 L21 17 L37 12 M14 5 L20 -8',null,'#ff3d72',4);
+  },0,1);
+  const brow='M-131 -39 Q-89 -112 -29 -73 L-45 -91 L44 -43 L100 -54 L78 -24 Q42 -5 -25 -41 Q-69 -61 -105 -26Z';
+  paint(c,brow,vertical(c,-89,68,'#fff595','#ffbb08','#fa6809'),ink,9);
+  paint(c,'M-115 -48 Q-69 -96 -24 -59 L32 -33',null,'#fff59d',5);
+  ruby(c,-65,-62,.65);
+  lit(c,'#f91365',12,()=>{
+    paint(c,'M-120 -70 L-143 -94 M-102 -84 L-111 -112 M-139 -49 L-172 -56',null,'#ff698d',8);
+  });
+  paint(c,'M-126 -13 Q-178 11 -158 31 Q-131 46 -126 -13Z','#48eaff',ink,5);
+  oval(c,-149,17,5,9,'white');
+}
+function king(c,look,t,hot,stolen,shock) {
   const metal=vertical(c,-71,134,'#ffe18a','#ff941c','#8a260a','#ffc130');
   for(let j=0;j<3;j++)region(c,-161-j*62,16,1,()=>{
     paint(c,'M-33 20 L-37 -61 L39 9 L9 39Z',metal,ink,6);
     paint(c,'M-30 -42 L-6 11 L-23 16Z','#fff5a6',null);
   });
+  if(shock)return popEye(c,look,t);
   glare(c,0,0,.8,1,look,hot || stolen);
   paint(c,'M-157 -59 L-79 -39 L-93 -63 L28 -10 L26 -29 L129 31 L97 48 Q1 1 -103 -12Z',
     metal,ink,6);
@@ -71,9 +93,11 @@ function king(c,look,t,hot,stolen) {
 export function face(c,s,y,t){
   const hot=s.until<1;
   for(const side of [-1,1]){
-    const x=640+side*277;
+    const shock=s.level===4 && s.time-s.fractureAt<.9;
+    const x=640+side*(shock?299:277);
     const look=Math.max(-38,Math.min(38,(s.x-x)*.07))*-side;
-    region(c,x,y-106,-side,()=>{
+    const eyeY=shock?Math.max(233,y-107):Math.max(145,y-106);
+    region(c,x,eyeY,-side,()=>{
       if(s.level===0){
         glare(c,0,0,.69,1,look,hot);
         for(let i=0;i<4;i++)oval(c,-119-i*41,-5+i*6,14-i*2,10-i,hot?'#ff3353':'#4df3e0',ink,3);
@@ -81,7 +105,7 @@ export function face(c,s,y,t){
       if(s.level===1)sugar(c,look,t,hot);
       if(s.level===2)eel(c,look,t,hot,s.severed);
       if(s.level===3)queen(c,look,t,hot);
-      if(s.level===4)king(c,look,t,hot,s.crown!=='locked');
+      if(s.level===4)king(c,look,t,hot,s.crown!=='locked',shock);
     },0,1);
   }
 }

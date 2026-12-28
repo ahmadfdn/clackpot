@@ -9,6 +9,7 @@ export const center = i => 152 + 122*i;
 export const socket = x => Math.max(0, Math.min(8,Math.round((x-152)/122)));
 export const gold = type => type==='G' || type==='A' || type==='K';
 export const stage = s => jaws[s.level];
+export const toothKinds = new Set(jaws.flatMap(jaw=>[...jaw.row]).filter(type=>type!=='.')).size;
 
 export function newJaw(s) {
   const row = [...stage(s).row];
@@ -38,7 +39,7 @@ export function dive(mirror=false) {
     score:0, loot:0, streak:0, longest:0, comboTime:0, bugs:0, dodges:0,
     sounds:[], sparks:[], notices:[], shake:0, frozen:0, cause:'', over:false,
     pins:[], crown:'locked', dropAt:0, crystals:0, severed:false,
-    braced:false, shattered:0, smashTime:-10
+    braced:false, shattered:0, smashTime:-10, fractureAt:-10, fractureBonus:0
   };
   newJaw(s);
   return s;

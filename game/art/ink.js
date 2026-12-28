@@ -1,5 +1,12 @@
 export const ink='#100d30';
 export const tau=Math.PI*2;
+export function lit(c,color,radius,draw){
+  c.save();
+  c.shadowColor=color;
+  c.shadowBlur=radius;
+  draw();
+  c.restore();
+}
 export function ramp(g,...colors){
   colors.forEach((color,i)=>g.addColorStop(i/(colors.length-1),color));
   return g;

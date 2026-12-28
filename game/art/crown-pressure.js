@@ -1,4 +1,4 @@
-import { glow, line, oval, paint, region, vertical, gleam, ink } from './ink.js';
+import { glow, line, oval, paint, region, vertical, gleam, ink, lit } from './ink.js';
 import { safeSeal } from './salt-spray.js';
 import { socket } from '../reef/bite-patterns.js';
 
@@ -10,18 +10,25 @@ export function pressure(s) {
   return Math.max(0,Math.min(1,(s.dropAt-s.time)*8,s.close*1.6,centered));
 }
 
-export function royalFang(c,x,y,side,power){
+export function royalFang(c,x,y,side,power,cracked){
   region(c,x+side*power*69,y-power*41,-side*(1+power*.17),()=>{
     const fang='M-53 0 Q-51 -27 0 -24 Q56 -30 53 18 Q48 116 -13 179 Q-32 195 -30 165 Q-26 105 -53 0Z';
     glow(c,2,104,118,'#ff135aba');
-    paint(c,fang,vertical(c,-14,196,'#d290f1','#fff7fd','#fff','#fff0ee','#ff245e'),ink,9);
-    paint(c,fang,null,'#ff94bf',3);
+    lit(c,'#ff005e',24,()=>paint(c,fang,ink,'#ff0053',16));
+    paint(c,fang,vertical(c,-14,196,'#ff427f','#fff7fd','#fff','#fff0ee','#ff245e'),ink,9);
+    paint(c,fang,null,'#ff5594',5);
     paint(c,'M-50 8 Q-14 55 -26 168 L-15 134 L-9 43Z','#9364b887',null);
     paint(c,'M42 16 Q47 101 -16 168 Q28 91 25 25Z','#e285b4a8',null);
     paint(c,'M-46 4 L0 27 L48 2 L48 27 L0 50 L-44 30Z','#c00432',ink,6);
     paint(c,'M-47 8 L0 32 L48 8',null,'#ff6575',6);
-    line(c,7,60,4,85,'#e40a40',11);
-    oval(c,1,104,6,6,'#e40a40');
+    line(c,7,60,4,85,'#b90042',13);
+    oval(c,1,104,7,7,'#b90042');
+    if(cracked){
+      const split='M-39 67 L-19 91 L-25 102 L6 125 L-6 133 L-17 169 M6 125 L6 113 L30 91 M-19 91 L-13 73';
+      paint(c,split,null,'#680137',10);
+      lit(c,'#ff0055',12,()=>paint(c,split,null,'#ff004e',7));
+      paint(c,split,null,'#fff1c6',2.8);
+    }
     gleam(c,-27,44,13);
   },0,1+power*.13);
 }
@@ -31,6 +38,13 @@ export function shieldBurst(c,power,t){
   c.save();
   c.globalAlpha=power;
   glow(c,640,y,227,'#2cfffbdc');
+  c.fillStyle=vertical(c,301,263,'#00fcff00','#00fbffaf','#0359cf72');
+  c.fillRect(519,301,242,263);
+  for(const d of [-1,1]){
+    const x=640+d*120;
+    lit(c,'#00ffff',22,()=>line(c,x,325,x,553,'#16ffff',14));
+    line(c,x,325,x,553,'#e0ffff',5);
+  }
   for(const d of [-1,1]){
     region(c,640,y,d,()=>{
       for(let i=0;i<8;i++){

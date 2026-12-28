@@ -23,4 +23,5 @@ export function render(c,game,still) {
   label(c,'PAUSED',640,258,98);
   prompt(c,640,389,'ENTER   RESUME');
   label(c,'R   RESTART',640,491,25,'#8cfff4');
+  label(c,'M   '+(game.muted?'SOUND ON':'MUTE'),640,538,25,'#8cfff4');
 }

@@ -1,11 +1,11 @@
-import { ink, paint, region, radial, oval, seed, glow, gleam, line } from './ink.js';
+import { ink, paint, region, radial, oval, seed, glow, gleam, line, lit } from './ink.js';
 
 export function safeSeal(c,x,y,k) {
   region(c,x,y,k,()=>{
     glow(c,0,0,61,'#1afcffad');
     const shield='M0 -25 L23 -15 Q25 14 0 26 Q-25 14 -23 -15Z';
-    paint(c,shield,'#065567',ink,10);
-    paint(c,shield,null,'#38fff1',5);
+    lit(c,'#00fcff',17,()=>paint(c,shield,'#04183d','#00fcff',9));
+    paint(c,shield,null,'#bdffff',3);
     paint(c,'M-11 0 L-3 9 L12 -8',null,'white',6);
   });
 }

@@ -42,6 +42,12 @@ export function connect(canvas,game,begin) {
   canvas.addEventListener('pointerdown',e=>{
     wakeSound();
     const box=canvas.getBoundingClientRect();
+    const x=(e.clientX-box.left)*1280/box.width;
+    const y=(e.clientY-box.top)*720/box.height;
+    if(game.mode==='play' && Math.hypot(x-1223,y-65)<43){
+      game.muted=mute();
+      return;
+    }
     if(game.mode!=='play') return confirm();
     canvas.setPointerCapture(e.pointerId);
     steer(e.clientX-box.left<box.width/2?'ArrowLeft':'ArrowRight');

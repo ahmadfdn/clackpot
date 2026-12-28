@@ -1,11 +1,23 @@
 import { center, socket } from './bite-patterns.js';
 
+export const ranks = {
+  'S+':'King of Karats', S:'Crown Thief', A:'Gold Bandit', B:'Tooth Snatcher', C:'Shell Rookie'
+};
+
 // Only the bite between unlocking the crown and catching it stores force.
 // A later catch is still worth the crown if the player dodged elsewhere.
 export function braceForCrown(s) {
   if(s.crown!=='loose' || socket(s.x)!==4)return;
   s.braced=true;
   s.sounds.push('brace');
+  // A dead-center block cracks the enamel on impact. A clean catch
+  // afterwards still knocks the broken teeth completely out of the jaw.
+  if(s.fractureBonus || Math.abs(s.x-center(4))>15 || Math.abs(s.velocity)>1)return;
+  if(s.row[3]!=='F' || s.row[5]!=='F')return;
+  s.fractureAt=s.time;
+  s.fractureBonus=2500;
+  s.score+=s.fractureBonus;
+  s.sounds.push('crystal');
 }
 
 function splitFangs(s) {
@@ -80,11 +92,10 @@ export function catchOrDodge(s) {
 }
 
 export function grade(s) {
+  let rank='C';
   if(s.crown==='worn' && s.lives>0){
-    return s.loot>=18 && s.longest===5 && s.lives===3 ?
-      ['S+','King of Karats']:['S','Crown Thief'];
-  }
-  if(s.lives>0 && s.loot>=12)return ['A','Gold Bandit'];
-  if(s.lives>0 || s.loot>=8)return ['B','Tooth Snatcher'];
-  return ['C','Shell Rookie'];
+    rank=s.loot>=18 && s.longest===5 && s.lives===3 ? 'S+' : 'S';
+  }else if(s.lives>0 && s.loot>=12) rank='A';
+  else if(s.lives>0 || s.loot>=8) rank='B';
+  return [rank,ranks[rank]];
 }
