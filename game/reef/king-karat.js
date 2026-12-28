@@ -1,12 +1,41 @@
 import { center, socket } from './bite-patterns.js';
 
+// Only the bite between unlocking the crown and catching it stores force.
+// A later catch is still worth the crown if the player dodged elsewhere.
+export function braceForCrown(s) {
+  if(s.crown!=='loose' || socket(s.x)!==4)return;
+  s.braced=true;
+  s.sounds.push('brace');
+}
+
+function splitFangs(s) {
+  if(!s.braced)return;
+  for(const lane of [3,5]){
+    if(s.row[lane]!=='F')continue;
+    s.row[lane]='.';
+    s.fresh[lane]=s.time;
+    s.shattered++;
+    s.score+=500;
+    for(let i=0;i<10;i++){
+      s.sparks.push({
+        x:center(lane), y:295+i*6, vx:(lane-4)*(155+43*i),
+        vy:-260+(i*89)%399, duration:.6+i*.018, age:0, shard:true
+      });
+    }
+  }
+  if(s.shattered){
+    s.smashTime=s.time;
+    s.sounds.push('shatter');
+  }
+}
+
 export function releaseRoyalPin(s,i) {
   s.pins.push(i);
   if(s.pins.length!==3)return;
   s.crown='loose';
   // The middle pin is always a socket by now. Give the crab enough time
   // to cross from an outer pin. The 60-second deadline still applies.
-  s.dropAt=s.time+Math.max(1.38,s.until+.12);
+  s.dropAt=s.time+Math.max(1.38,s.until+.54);
   s.sounds.push('loose');
 }
 
@@ -16,10 +45,10 @@ export function crownFlight(s) {
   const arc=Math.sin(u*Math.PI);
   const side=s.pins[2]===2?-1:1;
   return {
-    x:center(4)+side*47*arc,
-    y:149+271*u*u-32*arc,
+    x:center(4)+side*31*arc,
+    y:230+190*u*u-24*arc,
     angle:side*(.17+.27*arc)*(1-u),
-    scale:.94-.36*u+.18*arc
+    scale:.78-.17*u+.27*arc
   };
 }
 
@@ -43,8 +72,10 @@ export function catchOrDodge(s) {
   }
   s.crown='worn';
   s.score+=3000;
+  splitFangs(s);
   s.sounds.push('crowned');
-  s.notices.push({x:s.x,text:'+3,000',color:'#ffed66',age:0});
+  const reward=3000+s.shattered*500;
+  s.notices.push({x:s.x,text:'+'+reward.toLocaleString('en-US'),color:'#ffed66',age:0});
   s.shake=6;
 }
 

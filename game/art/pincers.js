@@ -19,8 +19,9 @@ export function arms(c,t,pose) {
     const heist=high&&pose==='heist';
     const pull=pose==='pull';
     region(c,0,0,side,()=>{
-      const y=heist?-49:high?-84:pull?-74:10+Math.sin(t*5+side)*6;
-      const x=heist?157:high?144:pull?106:127;
+      const brace=pose==='brace';
+      const y=heist?-49:high?-84:pull?-74:brace?-6:10+Math.sin(t*5+side)*6;
+      const x=heist?157:high?144:pull?106:brace?115:127;
       const joint=high?139:pull?119:111;
       const elbow=high?-1:pull?13:44;
       for(const [color,width] of [[ink,43],['#007c99',30],['#17d2c7',16]]){
@@ -28,8 +29,8 @@ export function arms(c,t,pose) {
         line(c,joint,elbow,x,y+16,color,width);
       }
       oval(c,x,y+25,27,34,'#038db0',ink,7);
-      if(high) tooth(c,'G',x+(heist?14:29),y-(heist?155:142),heist?1.06:.98,heist?.21+.045*Math.sin(t*3):.18);
-      region(c,x,y,high?1.04:.87,()=>gauntlet(c,t,high||pull),high?.12:pull?-.5:.56);
+      if(high) tooth(c,'G',x+(heist?14:29),y-(heist?158:142),heist?1.06:.98,heist?.21+.045*Math.sin(t*3):.18);
+      region(c,x,y,high?1.04:brace?.78:.87,()=>gauntlet(c,t,high||pull),high?.12:pull?-.5:brace?.2:.56);
     },0,1);
   }
 }

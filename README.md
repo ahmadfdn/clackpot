@@ -4,7 +4,7 @@
 [![Rank](https://make.fun/badge/u-kaji-titi-neon-arcade-sprint-best-60-second-arcade-ff334e31/ahmadfdn/clackpot/rank.svg)](https://make.fun/bounty/u-kaji-titi-neon-arcade-sprint-best-60-second-arcade-ff334e31)
 [![Reward](https://make.fun/badge/u-kaji-titi-neon-arcade-sprint-best-60-second-arcade-ff334e31/ahmadfdn/clackpot/reward.svg)](https://make.fun/bounty/u-kaji-titi-neon-arcade-sprint-best-60-second-arcade-ff334e31)
 
-Steal a tooth. Make a safe spot.
+Steal a tooth. Hide in the gap.
 
 ![A turquoise crab pulls a gold tooth from the jaws of The Guzzler.](screenshots/01_cover.jpg)
 
@@ -23,6 +23,9 @@ You start with three hearts. Survive five jaws in 60 seconds to escape.
 - Lure the Queen's parasites under fangs. Survivors breed on the next bite.
 - Pull King Karat's three ruby teeth early. Stop in the center to catch his falling
   crown for 3,000 points or step aside. Crossing the center at impact costs a heart.
+- **Crown Crush** rewards a riskier catch. Shelter in the center when the jaws
+  snap while the crown is falling, then catch it. The impact splits the two
+  flanking fangs for 500 points each and opens two more gaps for the final bites.
 - Press P or Escape to pause, M to toggle sound and R to restart.
 
 ## Grades
@@ -33,4 +36,5 @@ Otherwise, escape or take at least eight gold for B. Shorter failed heists earn 
 
 The screenshots follow a single first run. In `shots.json`, each input pair
 gives the 100 ms interval at which direction changes and the new direction
-(−1 left, 0 released, 1 right). The game does not load this recording.
+(−1 left, 0 released, 1 right). The cover time is relative to opening the game.
+The other two timestamps start at Enter. The game does not load this recording.

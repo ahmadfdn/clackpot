@@ -3,7 +3,7 @@ export const jaws = [
   {name:'Candy Crusher', row:'GCCGG.CCG', period:2.96, tint:'#be297f'},
   {name:'Shockjaw', row:'F.AG.GCGG', period:2.75, tint:'#215ad8'},
   {name:'Parasite Queen', row:'GCF.GGFGG', period:2.6, tint:'#008175'},
-  {name:'King Karat', row:'GFK.KFKFG', period:2.28, tint:'#c93b0b'}
+  {name:'King Karat', row:'G.KFKFKFG', period:2.28, tint:'#c93b0b'}
 ];
 export const center = i => 152 + 122*i;
 export const socket = x => Math.max(0, Math.min(8,Math.round((x-152)/122)));
@@ -37,7 +37,8 @@ export function dive(mirror=false) {
     x:640, velocity:0, time:0, level:0, lives:3, invincible:0, mirror,
     score:0, loot:0, streak:0, longest:0, comboTime:0, bugs:0, dodges:0,
     sounds:[], sparks:[], notices:[], shake:0, frozen:0, cause:'', over:false,
-    pins:[], crown:'locked', dropAt:0, crystals:0, severed:false
+    pins:[], crown:'locked', dropAt:0, crystals:0, severed:false,
+    braced:false, shattered:0, smashTime:-10
   };
   newJaw(s);
   return s;

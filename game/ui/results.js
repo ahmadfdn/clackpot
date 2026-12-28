@@ -28,7 +28,9 @@ export function result(c,game,t){
   if(rank==='A' || royal)ruby(c,277,452,.75);
   for(let j=0;j<s.loot;j++){
     const row=Math.floor(j/7);
-    coin(c,76+j%7*65+row*10,630-row*41+Math.sin(j*2)*8,36,j*2);
+    const left=s.loot-7*row;
+    const shift=left<7?(7-left)*32:0;
+    coin(c,76+j%7*65+row*10+shift,630-row*41+Math.sin(j*2)*8,36,j*2);
   }
   const x=847;
   label(c,'GAME OVER',x,99,94,'#fff','center',15);
@@ -39,7 +41,8 @@ export function result(c,game,t){
       vertical(c,-35,70,'#fff277','#ffbc26','#f58311'),ink,8);
     label(c,rank+'   '+title.toUpperCase(),0,1,40,ink);
   },-.034);
-  label(c,'BEST  '+points(best),x,468,31,'#7dfff0','center',6);
-  label(c,s.loot+' GOLD    /    '+s.dodges+' DODGES    /    ×'+s.longest+' CHAIN',x,519,26,'#fff','center',6);
-  prompt(c,x,612,'ENTER   RESTART',401);
+  label(c,'BEST  '+points(best),x,467,37,'#7dfff0','center',6);
+  const feat=s.shattered?'CROWN CRUSH':s.dodges+' DODGES';
+  label(c,s.loot+' GOLD   /   ×'+s.longest+'   /   '+feat,x,521,31,'#fff','center',6);
+  prompt(c,x,617,'ENTER   RESTART',431);
 }

@@ -47,5 +47,6 @@ export function advance(s,direction) {
   chasePearl(s,tick);
   crackSugar(s);
   biteCountdown(s,tick);
+  if(s.over && s.crown==='loose')s.crown='missed';
   if(!s.over)catchOrDodge(s);
 }

@@ -10,6 +10,7 @@ export function mute(){
   return muted;
 }
 const effects={
+  brace:[135,630,.23,'sine'], shatter:[2150,107,.28,'triangle'],
   loose:[710,164,.52,'triangle'], crowned:[380,2250,.6,'sine'],
   crystal:[1320,2700,.095,'sine'],
   pluck:[520,1700,.15,'sine'], wire:[1900,280,.24,'sawtooth'],

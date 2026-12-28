@@ -11,8 +11,12 @@ import { center, stage, socket, gold } from '../reef/bite-patterns.js';
 import { dangerAt } from '../reef/parasite-trap.js';
 import { lootFlight, braces, parasite } from './sparks.js';
 import { label, box } from '../ui/lettering.js';
+import { pressure, royalFang, shieldBurst, pulse, shelterBadge } from '../art/crown-pressure.js';
 
 const mouths=new Map();
+function flex(s,i){
+  return Math.abs(i-4)===2?pressure(s)*Math.sign(i-4):0;
+}
 function choppers(c,s,t,y){
   const tint=stage(s).tint;
   if(!mouths.has(tint))mouths.set(tint,layer(1280,271,b=>gums(b,188,tint,false,s.level)));
@@ -40,8 +44,12 @@ function choppers(c,s,t,y){
     const type=s.row[i]||'F';
     const x=center(i);
     if(type==='.'){
-      if(!dangerAt(s,i))socketLight(c,x,y-5,.88);
-      else oval(c,x,y-2,46,19,'#4d0d40','#e54a80',5);
+      const shift=flex(s,i);
+      const size=1-.45*Math.abs(shift);
+      if(!dangerAt(s,i))socketLight(c,x+shift*38,y-5,.88*size);
+      else oval(c,x+shift*38,y-2,46*size,19,'#4d0d40','#e54a80',5);
+    } else if(s.level===4 && type==='F' && Math.abs(i-4)===1){
+      royalFang(c,x,y,i-4,pressure(s));
     } else if(type==='C' && s.level===1){
       crystal(c,x,y);
     } else {
@@ -111,8 +119,11 @@ export function maw(c,s,t,still) {
   c.drawImage(floors.get(s.level),0,0);
   dangerLights(c,s,y,t);
   choppers(c,s,t,y);
+  const power=pressure(s);
   for(let i=0;i<9;i++){
-    if(!dangerAt(s,i))safeSeal(c,center(i),s.close>.45?y-5:372,1);
+    if(!dangerAt(s,i) && !(i===4 && power>0)){
+      safeSeal(c,center(i)+flex(s,i)*38,s.close>.45?y-5:372,socket(s.x)===i?1.2:.88);
+    }
   }
   for(const p of s.brood) {
     const u=Math.min(1,(1.24-s.until)/.42);
@@ -134,10 +145,14 @@ export function maw(c,s,t,still) {
   oval(c,s.x,552,76,9,'#1c103caa');
   glow(c,s.x,498,115,'#00fffe59');
   const hurt=s.invincible>.7;
-  const squish=s.close*(hurt?.45:.11);
+  const squish=s.close*(hurt?.45:.11)*(1-power);
+  if(power>0)shieldBurst(c,power,t);
+  pulse(c,s);
   region(c,s.x,549,1,()=>{
-    crab(c,0,-56,.673,t,hurt?'hurt':s.charge?'pull':'grin',s.velocity);
+    const size=.75+.29*power;
+    crab(c,0,-56-12*power,size,t,hurt?'hurt':s.charge?'pull':power?'brace':'grin',s.velocity);
   },0,1-squish);
+  if(power>0)shelterBadge(c,power);
   if(s.crown==='loose'){
     const a=crownFlight(s);
     for(const dx of [-58,-25,32,70]){

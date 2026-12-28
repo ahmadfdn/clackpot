@@ -25,12 +25,16 @@ function backdrop(c) {
   c.fillRect(0,475,1280,245);
   glow(c,334,323,601,'#070727ff');
   glow(c,288,512,480,'#070727f2');
-  glow(c,955,409,373,'#fd19647a');
-  glow(c,1139,169,202,'#0affeac4');
-  socketLight(c,1142,97,1.22);
-  stretch(c,922,246,56,.8);
-  stretch(c,700,216,70,.64);
-  safeSeal(c,1144,99,.86);
+  glow(c,931,406,392,'#ff175dcc');
+  glow(c,211,163,244,'#05beff70');
+  glow(c,427,271,204,'#ff6a2973');
+  glow(c,1139,154,185,'#0afffbea');
+  socketLight(c,1142,81,1.32);
+  stretch(c,922,242,56,.8);
+  stretch(c,700,216,64,.64);
+  paint(c,'M703 342 Q757 278 844 307 Q764 301 703 342Z','#ff628a',null);
+  paint(c,'M732 338 Q778 311 830 313 Q781 318 732 338Z','#ff937c',null);
+  safeSeal(c,1144,76,1.29);
   for(let i=0;i<22;i++){
     region(c,938,407,1,()=>paint(c,'M-6 -154 L-18 -367 L11 -254Z','#ff59833b',null),i*.285);
   }
@@ -52,9 +56,10 @@ export function cabinet(c,game,t) {
   for(const [x,y,r] of [[1049,217,29],[1226,179,33],[980,298,12],[684,365,22],[586,430,10],[881,586,16]]){
     gleam(c,x,y,r*(1+.3*Math.sin(t*4+x)),'#fffbc0',.14);
   }
-  logo(c,83,126,1.09);
-  label(c,'STEAL A TOOTH. MAKE A SAFE SPOT.',347,451,25,'#fff8d7','center',8);
-  prompt(c,347,535+bob*.5,'PRESS ENTER');
-  label(c,'←  →   MOVE     •     STOP TO STEAL',346,623,24,'#7cfff6','center',6);
-  label(c,'60 SECOND HEIST     /     M  '+(game.muted?'UNMUTE':'MUTE'),347,665,18,'#fff6e8','center',5);
+  logo(c,87,84,1.055);
+  label(c,'STEAL A TOOTH.',341,421,43,'white','center',9);
+  label(c,'HIDE IN THE GAP.',341,468,43,'#54fff4','center',9);
+  prompt(c,341,553+bob*.5,'PRESS ENTER',382);
+  label(c,'← → MOVE    •    STOP TO STEAL',340,628,27,'#fff8da','center',6);
+  label(c,'5 MONSTERS   /   60 SEC   /   M '+(game.muted?'UNMUTE':'MUTE'),340,672,23,'#79fff7','center',5);
 }

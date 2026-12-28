@@ -1,6 +1,7 @@
 import { center, socket, stage } from './bite-patterns.js';
 import { burst, note } from './crown-theft.js';
 import { markAmbush, dangerAt, crushParasite } from './parasite-trap.js';
+import { braceForCrown } from './king-karat.js';
 
 export function biteCountdown(s,dt) {
   const before = s.until;
@@ -31,6 +32,7 @@ export function biteCountdown(s,dt) {
       note(s,s.x,'OUCH!','#ff6a80');
       if(!s.lives) s.over = true;
     } else if(!cause) {
+      braceForCrown(s);
       s.score+=100;
       s.dodges++;
       note(s,s.x,'+100','#62fff4');
