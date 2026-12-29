@@ -24,18 +24,39 @@ export function markAmbush(s) {
   const escape = () => s.row.some((_,i)=>Math.abs(i-player)<=4 && !dangerAt(s,i));
   while(!escape() && s.brood.length)s.brood.pop();
   if(!escape()) s.sweep = null;
+  // A regrowing tooth must never seal the only exit. A neighboring
+  // brittle spot gives way, with the entire warning left to move.
   if(!escape()){
-    const exit = s.row.findIndex((t,i)=>Math.abs(i-player)<=3 &&
-        (t==='F'||t==='C') && i!==s.bug && (s.brace<0 || Math.abs(i-s.brace)>1));
-    if(exit>=0) {
-      s.row[exit]='.';
-      burst(s,center(exit),330,'#82ecff',12);
+    const candidates = s.row.map((_,i)=>i)
+      .filter(i=>Math.abs(i-player)<=4 && i!==s.bug)
+      .filter(i=>s.row[i]==='F' || s.row[i]==='C')
+      .filter(i=>s.level!==4 || Math.abs(i-4)!==1)
+      .filter(i=>s.brace<0 || Math.abs(i-s.brace)>1)
+      .sort((a,b)=>Math.abs(a-player)-Math.abs(b-player));
+    if(candidates.length){
+      const i=candidates[0];
+      s.row[i]='.';
+      s.fresh[i]=s.time;
+      burst(s,center(i),330,'#82ecff',12);
     }
+    // Retract an outer tooth for one bite instead of sacrificing a ruby
+    // pin or either of the King's two breakable center fangs.
+    if(!escape() && s.level===4){
+      const exit=s.row.findIndex((t,i)=>t==='G' && Math.abs(i-player)<=4);
+      if(exit>=0){
+        s.retracted=exit;
+        s.row[exit]='.';
+        s.fresh[exit]=s.time;
+        s.charge=0;
+      }
+    }
+    if(!escape()) s.root=null;
   }
   if(!escape()) s.bug = null;
 }
 
 export function dangerAt(s,i) {
+  if (s.root?.armed && s.root.lane===i) return 'Fang regrew';
   if (s.sweep!==null && Math.abs(s.sweep-i)<=2) return 'Tongue sweep';
   if (s.brace>=0 && Math.abs(i-s.brace)===1 && s.row[i]==='.') return 'Live wire';
   if (s.row[i]!=='.') return gold(s.row[i])?'Late grab':'Caught in the bite';

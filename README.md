@@ -16,7 +16,12 @@ Stop under a gold tooth to pull it out. Hide in the empty socket when the jaws s
 You start with three hearts. Survive five jaws in 60 seconds to escape.
 
 - Chase quick steals for up to ×5. Greed shortens the bite countdown.
-- Each new jaw replaces the teeth. Clear all its gold for a bonus and chase
+- **Gold Rebound** turns camping into a wager. Dodge twice in one gap during
+  the same jaw and a new fang can sprout there before the next bite.
+  Watch for the red lane with a gold chevron. Sidestep the impact to turn
+  the new fang into gold. Steal it back for an extra 500 points.
+  The falling crown clears the center for a catch.
+- Each new jaw replaces the teeth. Clear all its gold for a once-per-jaw bonus and chase
   the pearl to repair a heart or earn 750 points at full health.
 - Pull gold beside Candy Crusher's crystals to shatter a whole row of adjacent crystals.
 - Steal Shockjaw's wired tooth to switch off charged sockets.

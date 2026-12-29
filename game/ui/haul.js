@@ -7,9 +7,12 @@ export const points=n=>n.toLocaleString('en-US');
 
 function instruction(s){
   if(s.crown==='loose'){
-    if(s.braced && Math.abs(s.x-640)<16)return 'HOLD STILL TO CATCH!';
-    return 'STOP IN THE CENTER!';
+    if(Math.abs(s.x-640)<16)return 'HOLD FOR THE CROWN';
+    return 'DODGE INTO THE GAP!';
   }
+  if(s.root?.armed)return 'NEW FANG!  DODGE FOR GOLD';
+  if(s.gilded.size && s.until>1.24)return 'STEAL IT BACK!  +500';
+  if(s.time<s.tipUntil && s.tip==='RECLAIM +500')return s.tip;
   if(s.time-s.smashTime<1.1)return 'CROWN CRUSH!';
   if(s.pearl)return 'CATCH THE PEARL';
   if(s.time<s.tipUntil && s.tip)return s.tip;
@@ -101,7 +104,11 @@ export function haul(c,s,muted){
   const hue=safe||!urgent?'#37fff8':'#ff3559';
   c.fillStyle=vertical(c,601,119,'#0a072100','#09062cf2','#05031c');
   c.fillRect(0,601,1280,119);
-  if(slam){
+  if(s.crown==='loose' && s.braced){
+    const left=Math.max(0,s.dropAt-s.time);
+    box(c,470,600,340,13,6,'#401859');
+    box(c,470,600,340*(1-Math.min(1,left/.65)),13,6,'#ffdb47');
+  }else if(slam){
     lit(c,hue,16,()=>box(c,498,577,284,60,29,'#08052b',hue,5));
     label(c,safe?'SAFE!':'SNAP!',640,609,50,safe?'#55fff6':'#ff5175');
   }else{
@@ -109,5 +116,5 @@ export function haul(c,s,muted){
     box(c,391,592,Math.max(1,498*s.until/s.period),27,12,hue);
     label(c,urgent?'BITE!':'NEXT BITE',640,607,34,'white','center',8);
   }
-  label(c,instruction(s),640,675,43,s.crown==='loose'?'#ffe856':'#fffade','center',6);
+  label(c,instruction(s),640,669,45,s.crown==='loose'?'#ffe856':'#fffade','center',6);
 }

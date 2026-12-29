@@ -9,9 +9,10 @@ import { tooth } from '../art/enamel.js';
 import { crab } from '../art/crab.js';
 import { center, stage, socket, gold } from '../reef/bite-patterns.js';
 import { dangerAt } from '../reef/parasite-trap.js';
-import { lootFlight, braces, parasite } from './sparks.js';
+import { lootFlight, braces, parasite, shellWake } from './sparks.js';
 import { label, box } from '../ui/lettering.js';
 import { pressure, royalFang, shieldBurst, pulse, shelterBadge } from '../art/crown-pressure.js';
+import { sprout, gildedHalo, crownApproach } from '../art/regrowth.js';
 
 const mouths=new Map();
 function flex(s,i){
@@ -47,7 +48,9 @@ function choppers(c,s,t,y){
   for(let i=-1;i<=9;i++){
     const type=s.row[i]||'F';
     const x=center(i);
-    if(type==='.'){
+    if(s.root?.armed && i===s.root.lane){
+      sprout(c,s,x,y,t);
+    } else if(type==='.'){
       const shift=flex(s,i);
       const size=1-.45*Math.abs(shift);
       if(!dangerAt(s,i))socketLight(c,x+shift*38,y-5,.88*size);
@@ -65,6 +68,7 @@ function choppers(c,s,t,y){
         line(c,s.x+42,466,x+31,y+90+tug,ink,10);
         line(c,s.x+42,466,x+31,y+90+tug,'#56fff3',5);
       }
+      if(s.gilded.has(i))gildedHalo(c,x,y+tug,t);
       tooth(c,type,x,y+tug,1,target?.095*Math.sin(60*t):.028*Math.sin(i*3));
       if(type==='K')ruby(c,x,y+tug+56,1.03);
     }
@@ -78,7 +82,7 @@ function dangerLights(c,s,y,t) {
   for(let i=0;i<9;i++){
     const x=center(i);
     const hit=dangerAt(s,i);
-    const hot=hit && warn;
+    const hot=hit && (warn || hit==='Fang regrew');
     const shiny=gold(s.row[i]);
     const color=hot?'#ff024a':!hit?'#00ffff':shiny?'#ffcd22':'#fa3960';
     if(!hit || shiny || hot){
@@ -107,10 +111,15 @@ function dangerLights(c,s,y,t) {
     if(hot || !hit)glow(c,x,539,63,color+'6f');
   }
   if(s.sweep!==null) {
-    const stretch=s.until>.2?88:390;
+    const stretch=88+302*Math.max(0,Math.min(1,(1.24-s.until)/1.07));
     region(c,s.sweep===0?0:1280,485,s.sweep===0?1:-1,()=>{
       box(c,-77,-30,stretch+77,76,38,'#ff4166',ink,8);
       line(c,0,-8,stretch-36,-8,'#ffadb3',9);
+      for(let i=0;i<3;i++){
+        const cx=stretch-58-i*46;
+        if(cx<30)break;
+        region(c,cx,15,1,()=>paint(c,'M-14 -17 L11 0 L-14 17 L-2 17 L23 0 L-2 -17Z','#fff0ab',ink,4));
+      }
     },0,1);
     if(s.until>.2)label(c,'SWEEP',s.sweep===0?192:1088,439,27,'white','center',7);
   }
@@ -132,8 +141,10 @@ export function maw(c,s,t,still) {
   dangerLights(c,s,y,t);
   choppers(c,s,t,y);
   const power=pressure(s);
+  if(s.crown==='loose' && !s.braced) crownApproach(c,s,y,t);
   for(let i=0;i<9;i++){
-    if(!dangerAt(s,i) && !(i===4 && power>0)){
+    const focus=s.crown!=='loose' || i===4;
+    if(focus && !dangerAt(s,i) && !(i===4 && power>0)){
       safeSeal(c,center(i)+flex(s,i)*38,s.close>.45?y-5:372,socket(s.x)===i?1.2:.88);
     }
   }
@@ -158,10 +169,12 @@ export function maw(c,s,t,still) {
   glow(c,s.x,498,115,'#00fffe59');
   const hurt=s.invincible>.7;
   const squish=s.close*(hurt?.45:.11)*(1-power);
+  if(!still && !hurt)shellWake(c,s,t);
   if(power>0)shieldBurst(c,power,t);
   pulse(c,s);
   region(c,s.x,549,1,()=>{
-    const size=.75+.29*power;
+    const sprint=s.crown==='loose' && Math.abs(s.velocity)>600;
+    const size=(sprint?.82:.75)+.29*power;
     crab(c,0,-56-12*power,size,t,hurt?'hurt':s.charge?'pull':power?'brace':'grin',s.velocity);
   },0,1-squish);
   if(power>0)shelterBadge(c,power);

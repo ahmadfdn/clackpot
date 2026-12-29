@@ -4,7 +4,7 @@ import { biteCountdown } from './snap-and-shelter.js';
 import { center, socket, newJaw } from './bite-patterns.js';
 
 export const tick = 1/120;
-export function advance(s,direction) {
+export function advanceJawHeist(s,direction) {
   if(s.over) return;
   s.time = Math.min(60,s.time+tick);
   if(s.time>60-1e-8) {
@@ -50,3 +50,5 @@ export function advance(s,direction) {
   if(s.over && s.crown==='loose')s.crown='missed';
   if(!s.over)catchOrDodge(s);
 }
+
+export { advanceJawHeist as advance };

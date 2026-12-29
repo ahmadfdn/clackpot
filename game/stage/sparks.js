@@ -3,6 +3,36 @@ import { tooth } from '../art/enamel.js';
 import { label } from '../ui/lettering.js';
 import { center } from '../reef/bite-patterns.js';
 
+// Foaming wake points away from travel. Keep the strip below the teeth
+// and out of the hazard forecast when the player changes lanes.
+export function shellWake(c,s,t) {
+  if(Math.abs(s.velocity)<600 || s.close>.3)return;
+  const dir=-Math.sign(s.velocity);
+  const sprint=s.crown==='loose' && (s.x-640)*dir>0;
+  region(c,s.x,503,dir,()=>{
+    const len=sprint?1:.56;
+    region(c,69,0,len,()=>{
+      glow(c,35,0,93,'#42fffda8');
+      paint(c,'M-35 -48 Q54 -23 232 -29 L121 -8 L255 0 Q152 12 95 12 L187 25 Q94 38 -24 29Z',
+        '#03a0cdbf',null);
+      for(let i=0;i<5;i++){
+        const u=(t*4+i*.38)%1;
+        const x=75+u*186;
+        const y=-32+i*15;
+        line(c,x*.23,y+6,x,y,'#1163ab',10);
+        line(c,x*.23,y+3,x,y,i===2?'#fff7ad':'#66ffff',6);
+        line(c,x*.37,y+2,x*.95,y,'#ffffff',2);
+      }
+      for(let j=0;j<11;j++){
+        const f=(t*2.1+j*.123)%1;
+        const x=36+f*201;
+        const y=35-f*f*(38+(j%3)*35);
+        oval(c,x,y,10-f*6,9-f*6,'#22dffc99','#b9ffff',2);
+      }
+    },0,sprint?1:.72);
+  },0,1);
+}
+
 export function lootFlight(c,s){
   for(const p of s.sparks){
     c.save();

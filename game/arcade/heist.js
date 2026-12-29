@@ -1,4 +1,4 @@
-import { advance,tick } from '../reef/sixty-seconds.js';
+import { advanceJawHeist,tick } from '../reef/sixty-seconds.js';
 import { dive } from '../reef/bite-patterns.js';
 import { connect } from './steering.js';
 import { play } from './shell-sounds.js';
@@ -24,7 +24,7 @@ function run(now) {
   if(game.mode==='play'){
     bank+=elapsed;
     while(bank>=tick && !game.s.over){
-      advance(game.s,game.s.frozen>0?0:direction());
+      advanceJawHeist(game.s,game.s.frozen>0?0:direction());
       bank-=tick;
     }
     for(const sound of game.s.sounds) play(sound);

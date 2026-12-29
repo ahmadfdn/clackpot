@@ -2,6 +2,7 @@ import { center, socket, stage } from './bite-patterns.js';
 import { burst, note } from './crown-theft.js';
 import { markAmbush, dangerAt, crushParasite } from './parasite-trap.js';
 import { braceForCrown } from './king-karat.js';
+import { windReplacementFang, openNextBite, strikeReplacement } from './gold-rebound.js';
 
 export function biteCountdown(s,dt) {
   const before = s.until;
@@ -14,6 +15,12 @@ export function biteCountdown(s,dt) {
   if(before>0 && u<=0) {
     const i = socket(s.x);
     const cause = dangerAt(s,i);
+    const strike=strikeReplacement(s);
+    if(strike){
+      burst(s,strike.x,508,strike.escaped?'#ffe35c':'#ff4161',14);
+      if(strike.escaped)note(s,strike.x,'GOLD!', '#ffdf48');
+    }
+    if(cause) s.shelter=-1;
     s.shake = 9;
     s.frozen = .05;
     s.bite++;
@@ -33,6 +40,7 @@ export function biteCountdown(s,dt) {
       if(!s.lives) s.over = true;
     } else if(!cause) {
       braceForCrown(s);
+      windReplacementFang(s,i);
       s.score+=100;
       s.dodges++;
       note(s,s.x,'+100','#62fff4');
@@ -40,6 +48,10 @@ export function biteCountdown(s,dt) {
     }
   }
   if(u<=-.44) {
+    if(s.retracted!==null){
+      s.row[s.retracted]='G';
+      s.retracted=null;
+    }
     s.row.forEach((t,i)=>{
       if(t==='C' && s.level!==1){
         s.row[i]='.';
@@ -48,6 +60,7 @@ export function biteCountdown(s,dt) {
     });
     s.period = stage(s).period - .07*s.streak - (s.bite%2)*.16;
     s.until += s.period;
+    openNextBite(s);
     s.bug = s.sweep = null;
     s.brood=[];
   }

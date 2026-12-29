@@ -1,5 +1,6 @@
 import { center, gold, socket } from './bite-patterns.js';
 import { releaseRoyalPin } from './king-karat.js';
+import { cashInRebound } from './gold-rebound.js';
 
 export function pullGoldAndCutWire(s, dt) {
   const i = socket(s.x);
@@ -32,11 +33,15 @@ export function pullGoldAndCutWire(s, dt) {
   s.streak = Math.min(5,s.streak+1);
   s.longest = Math.max(s.longest,s.streak);
   s.comboTime = 3.4;
-  const clear = !s.row.some(gold);
-  if(clear) s.pearl = {x:x<640?1128:152,dir:x<640?-1:1};
-  const value = (wire?300:pin?250:150)*s.streak + (clear?1200:0);
+  const bounty = cashInRebound(s,i);
+  const clear = !s.cleared && s.retracted===null && !s.row.some(gold);
+  if(clear) {
+    s.cleared=true;
+    s.pearl = {x:x<640?1128:152,dir:x<640?-1:1};
+  }
+  const value = (wire?300:pin?250:150)*s.streak + (clear?1200:0) + bounty;
   s.score += value;
-  s.tip = clear?'CLEAN SWEEP':wire?'WIRE CUT':'';
+  s.tip = bounty?'RECLAIM +500':clear?'CLEAN SWEEP':wire?'WIRE CUT':'';
   s.tipUntil=s.time+.78;
   burst(s,x,368,'#ffcf35',22);
   s.sparks.push({x,y:350,vx:75,vy:-345,age:0,duration:.77,tooth:true});

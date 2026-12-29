@@ -65,6 +65,8 @@ export function result(c,game,t){
   label(c,'BEST  '+points(best),x,457,36,'#fff','center',6);
   stat(c,484,217,s.loot+' GOLD','#ffe157');
   stat(c,715,222,'×'+s.longest+' CHAIN','#5fffff');
-  stat(c,951,302,s.shattered?'CROWN CRUSH':s.dodges+' DODGES','#ff77c4');
+  const feat=s.reclaims ? s.reclaims+(s.reclaims===1?' RECLAIM':' RECLAIMS') :
+    s.shattered?'CROWN CRUSH':s.dodges+' DODGES';
+  stat(c,951,302,feat,'#ff77c4');
   prompt(c,x,630,'ENTER · PLAY AGAIN',600,43);
 }

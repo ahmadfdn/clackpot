@@ -45,8 +45,13 @@ export function releaseRoyalPin(s,i) {
   s.pins.push(i);
   if(s.pins.length!==3)return;
   s.crown='loose';
-  // The middle pin is always a socket by now. Give the crab enough time
-  // to cross from an outer pin. The 60-second deadline still applies.
+  s.root=null;
+  s.shelter=-1;
+  // The crown knocks any replacement out of the central socket.
+  // This keeps the catch possible even after an earlier regrowth.
+  s.gilded.delete(4);
+  s.row[4]='.';
+  if(s.retracted===4)s.retracted=null;
   s.dropAt=s.time+Math.max(1.38,s.until+.54);
   s.sounds.push('loose');
 }

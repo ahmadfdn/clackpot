@@ -10,6 +10,8 @@ export function mute(){
   return muted;
 }
 const effects={
+  grow:[94,390,.31,'triangle'], gild:[620,1710,.21,'sine'],
+  reclaim:[830,2690,.18,'triangle'],
   brace:[135,630,.23,'sine'], shatter:[2150,107,.28,'triangle'],
   loose:[710,164,.52,'triangle'], crowned:[380,2250,.6,'sine'],
   crystal:[1320,2700,.095,'sine'],
