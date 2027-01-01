@@ -1,4 +1,5 @@
 import { advanceJawHeist,tick } from '../reef/sixty-seconds.js';
+import { crownWindow } from '../reef/crown-window.js';
 import { dive } from '../reef/bite-patterns.js';
 import { connect } from './steering.js';
 import { play } from './shell-sounds.js';
@@ -11,7 +12,7 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const record='clackpot-king-record';
 try {game.best=Number(localStorage.getItem(record))||0;} catch {}
 let previous=performance.now(), bank=0;
-const direction=connect(canvas,game,()=>{
+const {direction,buffer}=connect(canvas,game,()=>{
   game.s=dive(Boolean(game.rounds++%2));
   game.mode='play';
   bank=0;
@@ -29,6 +30,7 @@ function run(now) {
     }
     for(const sound of game.s.sounds) play(sound);
     game.s.sounds.length=0;
+    game.potential=crownWindow(game.s,...buffer());
     if(game.s.over){
       game.mode='end';
       game.best=Math.max(game.best,game.s.score);

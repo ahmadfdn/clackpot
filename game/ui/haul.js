@@ -1,4 +1,6 @@
 import { stage } from '../reef/bite-patterns.js';
+import { atRestInCenter, crownHaul } from '../reef/king-karat.js';
+import { diadem } from '../art/regalia.js';
 import { region, paint, ink, vertical, lit, oval, gleam } from '../art/ink.js';
 import { label, box } from './lettering.js';
 import { coin } from '../art/enamel.js';
@@ -6,14 +8,10 @@ import { coin } from '../art/enamel.js';
 export const points=n=>n.toLocaleString('en-US');
 
 function instruction(s){
-  if(s.crown==='loose'){
-    if(Math.abs(s.x-640)<16)return 'HOLD FOR THE CROWN';
-    return 'DODGE INTO THE GAP!';
-  }
   if(s.root?.armed)return 'NEW FANG!  DODGE FOR GOLD';
   if(s.gilded.size && s.until>1.24)return 'STEAL IT BACK!  +500';
   if(s.time<s.tipUntil && s.tip==='RECLAIM +500')return s.tip;
-  if(s.time-s.smashTime<1.1)return 'CROWN CRUSH!';
+  if(s.time-s.smashTime<1.1)return 'CROWN CRUSH!  +'+points(crownHaul(s));
   if(s.pearl)return 'CATCH THE PEARL';
   if(s.time<s.tipUntil && s.tip)return s.tip;
   if(s.level===4){
@@ -95,7 +93,25 @@ function payout(c,s){
   return Boolean(dodge);
 }
 
-export function haul(c,s,muted){
+function crownCall(c,s,potential){
+  if(!potential){
+    const danger=s.until>0 && s.until<s.dropAt-s.time;
+    label(c,danger?'DODGE THE BITE!':'DODGE THE CROWN!',640,668,47,'#fff095','center',7);
+    return;
+  }
+  const locked=atRestInCenter(s);
+  const cue=locked?'STAY STILL':Math.abs(s.x-640)<60?'LET GO!':'STOP IN CENTER';
+  label(c,cue,571,667,49,'#7bffff','right',7);
+  diadem(c,640,684,.32);
+  label(c,'UP TO',706,668,34,'#fff5cf','left',6);
+  label(c,'+'+points(potential),848,667,59,'#ffdf4d','left',7);
+}
+
+function seconds(value){
+  return Math.max(.1,value).toFixed(1)+'s';
+}
+
+export function haul(c,s,muted,potential){
   scoreboard(c,s,muted);
   const dodge=payout(c,s);
   const slam=s.until<=0;
@@ -104,17 +120,21 @@ export function haul(c,s,muted){
   const hue=safe||!urgent?'#37fff8':'#ff3559';
   c.fillStyle=vertical(c,601,119,'#0a072100','#09062cf2','#05031c');
   c.fillRect(0,601,1280,119);
-  if(s.crown==='loose' && s.braced){
+  const airborne=s.crown==='loose';
+  if(airborne && (s.braced || s.until<=0 || s.until>s.dropAt-s.time)){
     const left=Math.max(0,s.dropAt-s.time);
-    box(c,470,600,340,13,6,'#401859');
-    box(c,470,600,340*(1-Math.min(1,left/.65)),13,6,'#ffdb47');
+    box(c,411,581,458,47,22,ink,'#ffdb47',4);
+    box(c,421,591,438*Math.min(1,left/.7),27,12,'#f49519');
+    label(c,'CATCH IN '+seconds(left),640,607,35,'white','center',8);
   }else if(slam){
     lit(c,hue,16,()=>box(c,498,577,284,60,29,'#08052b',hue,5));
     label(c,safe?'SAFE!':'SNAP!',640,609,50,safe?'#55fff6':'#ff5175');
   }else{
     box(c,381,582,518,47,22,ink,hue,4);
     box(c,391,592,Math.max(1,498*s.until/s.period),27,12,hue);
-    label(c,urgent?'BITE!':'NEXT BITE',640,607,34,'white','center',8);
+    const count=(urgent?'BITE IN ':'NEXT BITE  ')+seconds(s.until);
+    label(c,count,640,607,urgent?41:34,'white','center',8);
   }
-  label(c,instruction(s),640,669,45,s.crown==='loose'?'#ffe856':'#fffade','center',6);
+  if(airborne)crownCall(c,s,potential);
+  else label(c,instruction(s),640,669,45,'#fffade','center',6);
 }

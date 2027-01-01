@@ -9,7 +9,7 @@ mkdirSync(output, {recursive: true});
 for (const tree of ['game', 'screenshots']) {
   cpSync(join(clackpot, tree), join(output, tree), {recursive: true});
 }
-// The three-frame heist keeps the two smaller views legible at 382 px.
+// Publish only the playable cabinet and its three unedited views.
 const dossier = buildDossier(output, {
   text_max_bytes: 163840,
   screenshots: {max: 4, max_bytes: 262144},

@@ -2,7 +2,7 @@ import { ocean,bubbles } from '../art/abyss.js';
 import { coin } from '../art/enamel.js';
 import { glow, region, oval, vertical, gleam, paint, ink, lit } from '../art/ink.js';
 import { diadem, ruby } from '../art/regalia.js';
-import { grade } from '../reef/king-karat.js';
+import { grade, crownHaul } from '../reef/king-karat.js';
 import { crab } from '../art/crab.js';
 import { label, prompt, box } from './lettering.js';
 import { points } from './haul.js';
@@ -22,7 +22,7 @@ function gummyShadow(c){
 
 function stat(c,x,w,text,color){
   lit(c,color,10,()=>box(c,x,497,w,66,26,'#0d0729',color,4));
-  label(c,text,x+w/2,532,33,color);
+  label(c,text,x+w/2,532,33,color,'center',0,900,w-18);
 }
 
 export function result(c,game,t){
@@ -63,10 +63,17 @@ export function result(c,game,t){
     label(c,rank+'   '+title.toUpperCase(),0,1,40,ink);
   },-.034);
   label(c,'BEST  '+points(best),x,457,36,'#fff','center',6);
-  stat(c,484,217,s.loot+' GOLD','#ffe157');
-  stat(c,715,222,'×'+s.longest+' CHAIN','#5fffff');
-  const feat=s.reclaims ? s.reclaims+(s.reclaims===1?' RECLAIM':' RECLAIMS') :
-    s.shattered?'CROWN CRUSH':s.dodges+' DODGES';
-  stat(c,951,302,feat,'#ff77c4');
+  stat(c,484,192,s.loot+' GOLD','#ffe157');
+  stat(c,689,190,'×'+s.longest+' CHAIN','#5fffff');
+  const prize=crownHaul(s);
+  if(prize){
+    lit(c,'#ffaa00',13,()=>box(c,892,493,359,74,25,'#321336','#ffdc44',4));
+    diadem(c,940,546,.26);
+    const name=s.crown==='worn'?'CROWN':'SHATTER';
+    label(c,name+' +'+points(prize),1109,533,36,'#ffe564','center',5,900,258);
+  }else{
+    const feat=s.reclaims ? s.reclaims+(s.reclaims===1?' RECLAIM':' RECLAIMS') : s.dodges+' DODGES';
+    stat(c,892,359,feat,'#ff77c4');
+  }
   prompt(c,x,630,'ENTER · PLAY AGAIN',600,43);
 }

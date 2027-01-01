@@ -46,9 +46,18 @@ export function crownApproach(c,s,y,t){
     lit(c,'#00ffef',13,()=>line(c,wall,top,wall,bottom,'#00ffeb',10));
     line(c,wall,top,wall,bottom,'#ddffff',4);
   }
-  if(distance>128){
+  // Keep the target visible on the lower jaw even as the running claw
+  // crosses the opening. The jaws of the reticle meet on release.
+  const spread=Math.min(38,distance*.22);
+  for(const d of [-1,1]){
+    region(c,x+d*(20+spread),555,d,()=>{
+      paint(c,'M17 -13 L4 0 L17 13 L-1 13 L-15 0 L-1 -13Z','#ffde37',ink,4);
+    },0,1);
+  }
+  gleam(c,x,555,16,'#fffed5');
+  if(distance>148){
     const d=Math.sign(s.x-x);
-    region(c,x-14*d+Math.sin(t*7)*4,477,d,()=>{
+    region(c,x-23*d+Math.sin(t*7)*4,470,d,()=>{
       paint(c,'M29 -33 L-7 0 L29 33 L2 33 L-34 0 L2 -33Z','#fff271',ink,7);
     },0,1);
   }

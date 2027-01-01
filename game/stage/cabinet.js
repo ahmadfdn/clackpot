@@ -1,6 +1,6 @@
 import { ocean, bubbles } from '../art/abyss.js';
 import { glare } from '../art/angler.js';
-import { coin } from '../art/enamel.js';
+import { coin, tooth } from '../art/enamel.js';
 import { ink, region, vertical, glow, gleam, oval, paint, layer, lit, line } from '../art/ink.js';
 import { crab } from '../art/crab.js';
 import { logo } from '../ui/marquee.js';
@@ -36,7 +36,7 @@ function backdrop(c) {
     lit(c,'#00edff',22,()=>line(c,x,249,end,603,'#00d9f9',9));
     line(c,x,249,end,603,'#caffff',3);
   }
-  socketLight(c,935,240,1.8);
+  socketLight(c,915,232,1.76);
   closingCanines(c);
   glow(c,256,474,376,'#0a0429eb');
   logo(c,69,86,.998);
@@ -51,21 +51,32 @@ export function cabinet(c,game,t) {
   c.drawImage(keyArt,0,0);
   bubbles(c,t);
   const bob=4*Math.sin(t*3);
-  jawImpact(c,716,602,t);
   jawImpact(c,1156,602,t+1);
-  oval(c,915,606,192,25,'#160d42ac');
-  safeSeal(c,922,313,1.27);
-  // Gold flakes trace a curved pull from the empty socket to the claw.
-  for(let i=0;i<12;i++){
-    const u=(i/12+t*.66)%1;
-    gleam(c,941+155*u,245+45*u-32*Math.sin(Math.PI*u),5+6*u,'#fff07c',u);
-  }
-  glintSpray(c,1087,365,t,.81);
-  region(c,919,502+bob,1.18,()=>crab(c,0,0,1,t,'heist'),-.045);
+  oval(c,912,624,208,25,'#160d42ac');
+  safeSeal(c,873,303,1.21);
+  const pull=Math.sin(t*4);
+  // Elastic filaments connect the freshly pulled tooth to the blue socket.
+  glow(c,1075,296,193,'#ff9e029c');
+  paint(c,'M919 247 Q976 288 1047 239 L1060 284 Q1003 270 933 260Z',
+    '#58fffe89','#97ffff',3);
+  paint(c,'M960 246 Q988 253 1035 225 M927 256 Q962 290 1024 289',null,'#fffa9d',4);
+  glintSpray(c,1011,255,t,.78);
+  tooth(c,'G',1103+pull*6,225+bob+pull*8,1.51,.39+pull*.04);
+  gleam(c,1150,244,41+pull*5);
+  region(c,878,529+bob,1.4,()=>crab(c,0,0,1,t,'heist'),-.075);
   for(const [x,y,r] of [[724,642,35],[784,653,40],[1064,649,31],[1119,638,43],[1169,655,25]]){
     coin(c,x,y+Math.sin(t+x)*3,r,t*.4+x);
   }
-  gleam(c,1101,296,26);
+  region(c,698,429+bob,.77,()=>jawImpact(c,0,0,t),-.19);
+  // Drops fly outwards from the brow at the tightest part of the pull.
+  for(let i=0;i<3;i++){
+    const u=(t*.94+i/3)%1;
+    region(c,783-u*48,389-u*69,.5+.45*u,()=>{
+      c.globalAlpha=1-u*u;
+      paint(c,'M0 16 Q-21 -9 0 -13 Q20 -9 0 16Z','#1bb7e1','#c8ffff',3);
+      oval(c,-3,-6,3,4,'white');
+    },-.64);
+  }
   gleam(c,1129,619,20);
   prompt(c,304,539+bob*.5,'PRESS ENTER',418,40);
 }

@@ -17,7 +17,7 @@ export function render(c,game,still) {
   }
   maw(c,s,t,still);
   c.restore();
-  if(mode==='play')return haul(c,s,game.muted);
+  if(mode==='play') return haul(c,s,game.muted,game.potential);
   c.fillStyle='#070728dc';
   c.fillRect(0,0,1280,720);
   label(c,'PAUSED',640,258,98);

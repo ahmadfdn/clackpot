@@ -31,7 +31,12 @@ export function advanceJawHeist(s,direction) {
     p.vy+=770*tick;
   }
   s.sparks = s.sparks.filter(p=>p.age<p.duration);
-  s.notices = s.notices.filter(p=>(p.age+=tick)<.8);
+  s.notices = s.notices.filter(p=>{
+    p.age+=tick;
+    const departing=s.crown==='loose' && p.x!==640 && p.text.startsWith('+') &&
+      p.text!=='+100' && Math.abs(s.velocity)>600;
+    return p.age<(departing?.1:.8);
+  });
   if(s.frozen>0) {
     s.frozen-=tick;
     catchOrDodge(s);

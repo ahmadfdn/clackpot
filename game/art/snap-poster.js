@@ -28,7 +28,7 @@ export function closingCanines(c){
         const x=85+j*14;
         line(c,x,88+j*33,x-27,206+j*41,j%2?'#ff8348':'#ff3364',6);
       }
-    },0,1);
+    },d<0?.03:0,d<0?.56:1);
   }
 }
 

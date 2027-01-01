@@ -34,6 +34,11 @@ You start with three hearts. Survive five jaws in 60 seconds to escape.
 - **Shatter** earns 2,500 points once per run. Stop exactly in the center before
   that snap to crack both intact royal fangs. You keep the bonus even if you miss
   the catch. The cracks only become exits when you catch the crown.
+- **Crown Window** shows the bonus still available on a run to the center.
+  Release the arrows as you enter the gap. The cyan walls frame the landing
+  spot. Watch the bite timer switch to the catch timer. A perfect block and
+  catch with two fangs is worth 6,500 points on top of the normal dodge.
+  The crown total on the results screen is already included in your score.
 - Watch for five tooth types: ivory fangs, plain gold, brittle teeth, wired gold
   and ruby pins. A cyan shield marks a safe gap. Red lanes warn of a bite.
 - Press P or Escape to pause, M or the speaker button to toggle sound and R to restart.

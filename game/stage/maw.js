@@ -175,7 +175,8 @@ export function maw(c,s,t,still) {
   region(c,s.x,549,1,()=>{
     const sprint=s.crown==='loose' && Math.abs(s.velocity)>600;
     const size=(sprint?.82:.75)+.29*power;
-    crab(c,0,-56-12*power,size,t,hurt?'hurt':s.charge?'pull':power?'brace':'grin',s.velocity);
+    const look=sprint?(s.velocity<0?'left':'right'):'grin';
+    crab(c,0,-56-12*power,size,t,hurt?'hurt':s.charge?'pull':power?'brace':look,s.velocity);
   },0,1-squish);
   if(power>0)shelterBadge(c,power);
   if(s.crown==='loose'){

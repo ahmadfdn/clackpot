@@ -1,7 +1,7 @@
 {
   "viewport": [1280, 720],
   "format": "jpeg",
-  "quality": 86,
+  "quality": 85,
   "initialScreen": "title",
   "start": "Enter",
   "intervalMs": 100,
@@ -18,7 +18,7 @@
   ],
   "frames": [
     {"name":"01_cover.jpg","screen":"title","afterMs":400},
-    {"name":"02_crown_crush.jpg","afterMs":51700},
+    {"name":"02_crown_crush.jpg","afterMs":51600},
     {"name":"03_game_over.jpg","afterMs":60300}
   ]
 }

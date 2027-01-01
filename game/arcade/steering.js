@@ -53,8 +53,9 @@ export function connect(canvas,game,begin) {
     steer(e.clientX-box.left<box.width/2?'ArrowLeft':'ArrowRight');
   });
   canvas.onlostpointercapture=()=>down.clear();
-  return ()=>{
+  function direction(){
     if(minimum>0){minimum--;return tap;}
     return Number(down.has('ArrowRight'))-Number(down.has('ArrowLeft'));
-  };
+  }
+  return {direction,buffer:()=>[minimum,tap]};
 }

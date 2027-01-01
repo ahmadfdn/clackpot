@@ -1,5 +1,15 @@
 import { center, socket } from './bite-patterns.js';
 
+const crownValue=3000, fangValue=500;
+
+export function crownHaul(s){
+  return s.fractureBonus+s.shattered*fangValue+(s.crown==='worn'?crownValue:0);
+}
+
+export function atRestInCenter(s){
+  return Math.abs(s.velocity)<=1 && Math.abs(s.x-center(4))<=15;
+}
+
 export const ranks = {
   'S+':'King of Karats', S:'Crown Thief', A:'Gold Bandit', B:'Tooth Snatcher', C:'Shell Rookie'
 };
@@ -12,7 +22,7 @@ export function braceForCrown(s) {
   s.sounds.push('brace');
   // A dead-center block cracks the enamel on impact. A clean catch
   // afterwards still knocks the broken teeth completely out of the jaw.
-  if(s.fractureBonus || Math.abs(s.x-center(4))>15 || Math.abs(s.velocity)>1)return;
+  if(s.fractureBonus || !atRestInCenter(s))return;
   if(s.row[3]!=='F' || s.row[5]!=='F')return;
   s.fractureAt=s.time;
   s.fractureBonus=2500;
@@ -27,7 +37,7 @@ function splitFangs(s) {
     s.row[lane]='.';
     s.fresh[lane]=s.time;
     s.shattered++;
-    s.score+=500;
+    s.score+=fangValue;
     for(let i=0;i<10;i++){
       s.sparks.push({
         x:center(lane), y:295+i*6, vx:(lane-4)*(155+43*i),
@@ -76,7 +86,7 @@ export function catchOrDodge(s) {
     s.sounds.push('chomp');
     return;
   }
-  if(Math.abs(s.velocity)>1 || Math.abs(s.x-center(4))>15){
+  if(!atRestInCenter(s)){
     s.crown='crash';
     s.shake=10;
     s.sounds.push('hit');
@@ -88,10 +98,10 @@ export function catchOrDodge(s) {
     return;
   }
   s.crown='worn';
-  s.score+=3000;
+  s.score+=crownValue;
   splitFangs(s);
   s.sounds.push('crowned');
-  const reward=3000+s.shattered*500;
+  const reward=crownValue+s.shattered*fangValue;
   s.notices.push({x:s.x,text:'+'+reward.toLocaleString('en-US'),color:'#ffed66',age:0});
   s.shake=6;
 }
